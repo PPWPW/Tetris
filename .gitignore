@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# Local runtime user data (leaderboard & settings)
+data/
+
+# IDE & OS
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,111 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Tetris (MinGW g++ Release)",
+            "type": "shell",
+            "command": "D:\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-finput-charset=UTF-8",
+                "-fexec-charset=UTF-8",
+                "-DUNICODE",
+                "-D_UNICODE",
+                "-mwindows",
+                "-municode",
+                "src/main.cpp",
+                "src/app.cpp",
+                "src/renderer.cpp",
+                "src/game_state.cpp",
+                "src/ai_engine.cpp",
+                "src/leaderboard.cpp",
+                "src/audio.cpp",
+                "-o",
+                "build/Tetris.exe",
+                "-lgdiplus",
+                "-lgdi32",
+                "-luser32",
+                "-lwinmm",
+                "-ldwmapi",
+                "-lshell32",
+                "-lole32"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Build Tetris (MinGW g++ Debug)",
+            "type": "shell",
+            "command": "D:\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "-O0",
+                "-Wall",
+                "-Wextra",
+                "-finput-charset=UTF-8",
+                "-fexec-charset=UTF-8",
+                "-DUNICODE",
+                "-D_UNICODE",
+                "-mwindows",
+                "-municode",
+                "src/main.cpp",
+                "src/app.cpp",
+                "src/renderer.cpp",
+                "src/game_state.cpp",
+                "src/ai_engine.cpp",
+                "src/leaderboard.cpp",
+                "src/audio.cpp",
+                "-o",
+                "build/Tetris_debug.exe",
+                "-lgdiplus",
+                "-lgdi32",
+                "-luser32",
+                "-lwinmm",
+                "-ldwmapi",
+                "-lshell32",
+                "-lole32"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        },
+        {
+            "label": "Run Tetris",
+            "type": "shell",
+            "command": "${workspaceFolder}\\build\\Tetris.exe",
+            "dependsOn": "Build Tetris (MinGW g++ Release)",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Verify AI Equivalence Test",
+            "type": "shell",
+            "command": "D:\\mingw64\\bin\\g++.exe -std=c++17 -O2 -finput-charset=UTF-8 -fexec-charset=UTF-8 tests/ai_verify.cpp src/ai_engine.cpp src/game_state.cpp -o build/ai_verify.exe ; .\\build\\ai_verify.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "test"
+        }
+    ]
+}
